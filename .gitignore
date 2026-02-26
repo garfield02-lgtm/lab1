@@ -1,0 +1,10 @@
+# Ignore ROS build artifacts
+build/
+devel/
+install/
+log/
+.catkin_tools/
+
+# Ignore Python compiled files
+__pycache__/
+*.pyc

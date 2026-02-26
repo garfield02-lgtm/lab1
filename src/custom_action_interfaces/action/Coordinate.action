@@ -1,0 +1,6 @@
+
+geometry_msgs/Pose2D target_pose  # this saves us having to write three seperate custom messages for x y position and orientation, and lets it be useful in future work 
+---
+string result_msg 
+---
+string fb_msg #feedback message
