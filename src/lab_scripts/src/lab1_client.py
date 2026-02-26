@@ -13,7 +13,7 @@ class CoordinateClient(Node):
         super().__init__('coord_client')
         self._action_client = ActionClient(self, Coordinate, 'coordinate')
 
-    def send_goal(self):
+    def send_goal(self): #random arbitrary vals, just for checking it actually updated the pose(it does)
         msg_pose = Coordinate.Goal()
         msg_pose.target_pose = Pose2D()
         msg_pose.target_pose.x = 0.0
@@ -29,10 +29,10 @@ class CoordinateClient(Node):
     def goal_response_callback(self, future):
         goal_handle = future.result()
         if not goal_handle.accepted:
-            self.get_logger().info('Goal rejected :(')
+            self.get_logger().info('Goal rejected ')
             return
 
-        self.get_logger().info('Goal accepted :)')
+        self.get_logger().info('Goal accepted')
 
         self._get_result_future = goal_handle.get_result_async()
         self._get_result_future.add_done_callback(self.get_result_callback)

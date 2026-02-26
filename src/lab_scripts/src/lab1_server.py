@@ -37,12 +37,12 @@ class CoordinatePublisher(Node):
         
         t_diff = (self.get_clock().now() - self.start).nanoseconds /1e9
 
-        if t_diff >5 and self.phase == 0: ##second feedback message (halfway)
-         self.get_logger().info("Action server started")
+        if t_diff >5 and self.phase == 0:
+
          feedback.fb_msg = "Halfway  there"
          self.Goalhandle.publish_feedback(feedback)
          self.phase = 1
-        if t_diff >10 and self.phase == 1: ##second feedback message (halfway)
+        if t_diff >10 and self.phase == 1:
          feedback.fb_msg ="Reached goal"
          self.Goalhandle.publish_feedback(feedback)
          self.phase = 2
